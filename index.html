@@ -1,54 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Drag & Drop</title>
+		<link rel="stylesheet" href="style.css" />
+		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+	</head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>iPhone Calculator</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-</head>
+	<body>
+		<div class="container">
+			<header>
+				<h1>Project Board</h1>
+				<p>Drag tasks between columns to update status</p>
+			</header>
 
-<body>
-    <div class="calculator-container">
-        <div class="display">
-            <div id="previous-operand"></div>
-            <div id="current-operand">0</div>
-        </div>
-        <div class="buttons-grid">
-            <!-- First Row -->
-            <button class="btn util" id="clear" onclick="clearAll()">AC</button>
-            <button class="btn util" onclick="plusMinus()">+/-</button>
-            <button class="btn util" onclick="percent()">%</button>
-            <button class="btn op" onclick="setOp('/')">/</button>
+			<div class="board">
+				<!-- Todo Column -->
+				<div class="column" id="todo" ondragover="allowDrop(event)" ondrop="drop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+					<div class="column-header">
+						<h2>Todo</h2>
+						<span class="count">3</span>
+					</div>
+					<div class="task-list" id="todo-list">
+						<div class="task-card" draggable="true" ondragstart="drag(event)" id="task-1">
+							<div class="tag design">Design</div>
+							<h3>Create landing page</h3>
+							<p>Sketch out the hero section and features.</p>
+						</div>
+						<div class="task-card" draggable="true" ondragstart="drag(event)" id="task-2">
+							<div class="tag research">Research</div>
+							<h3>User interviews</h3>
+							<p>Talk to 5 potential users about the app.</p>
+						</div>
+					</div>
+				</div>
 
-            <!-- Second Row -->
-            <button class="btn num" onclick="addNum('7')">7</button>
-            <button class="btn num" onclick="addNum('8')">8</button>
-            <button class="btn num" onclick="addNum('9')">9</button>
-            <button class="btn op" onclick="setOp('*')">*</button>
+				<!-- In Progress Column -->
+				<div class="column" id="doing" ondragover="allowDrop(event)" ondrop="drop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+					<div class="column-header">
+						<h2>Doing</h2>
+						<span class="count">1</span>
+					</div>
+					<div class="task-list" id="doing-list">
+						<div class="task-card" draggable="true" ondragstart="drag(event)" id="task-3">
+							<div class="tag dev">Development</div>
+							<h3>Auth implementation</h3>
+							<p>Set up Firebase Auth for login/signup.</p>
+						</div>
+					</div>
+				</div>
 
-            <!-- Third Row -->
-            <button class="btn num" onclick="addNum('4')">4</button>
-            <button class="btn num" onclick="addNum('5')">5</button>
-            <button class="btn num" onclick="addNum('6')">6</button>
-            <button class="btn op" onclick="setOp('-')">-</button>
-
-            <!-- Fourth Row -->
-            <button class="btn num" onclick="addNum('1')">1</button>
-            <button class="btn num" onclick="addNum('2')">2</button>
-            <button class="btn num" onclick="addNum('3')">3</button>
-            <button class="btn op" onclick="setOp('+')">+</button>
-
-            <!-- Fifth Row -->
-            <button class="btn num span-two" onclick="addNum('0')">0</button>
-            <button class="btn num" onclick="addNum('.')">.</button>
-            <button class="btn op" onclick="calculate()">=</button>
-        </div>
-    </div>
-    <script src="script.js"></script>
-</body>
-
+				<!-- Done Column -->
+				<div class="column" id="done" ondragover="allowDrop(event)" ondrop="drop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+					<div class="column-header">
+						<h2>Done</h2>
+						<span class="count">0</span>
+					</div>
+					<div class="task-list" id="done-list">
+						<!-- Successfully completed tasks will go here -->
+					</div>
+				</div>
+			</div>
+		</div>
+		<script src="script.js"></script>
+	</body>
 </html>
